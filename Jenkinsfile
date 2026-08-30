@@ -82,8 +82,8 @@ node{
     }
   }
   stage("Quality Gate Status Check"){
-    sleep(60)
-    timeout(time: 5, unit: 'MINUTES'){
+    // sleep(60)
+    timeout(time: 15, unit: 'MINUTES'){
       def qg = waitForQualityGate()
       if (qg.status != 'OK'){
         slackSend baseUrl: 'https://hooks.slack.com/services', channel: '#test', color: 'danger', message: 'Quality Gate Status Check Failed',
