@@ -120,7 +120,7 @@ node{
   }
   stage('Docker Login'){
     withCredentials([string(credentialsId: 'dockerhub', variable: 'dockerhubPwd')]){
-      sh "docker login -u "${DOCKERHUB_USER}" -p ${dockerhubPwd}"
+      sh """printf '%s' "\$dockerhubPwd" | docker login --username '${DOCKERHUB_USER}' --password-stdin"""
     }
   }
   stage('Build Docker Image (Multi-Platform)') {
