@@ -128,9 +128,7 @@ node{
     sh """
       # Create and use a builder instance (ignore error if already exists)
       docker buildx create --use --name mybuilder || true
-      docker buildx build --platform linux/amd64,linux/arm64 \
-        --build-arg ver=${VERSION} \
-        -t ${REGISTRY}/${IMAGE_NAME}:${DOCKER_TAG} --push .
+      docker buildx build --platform linux/amd64,linux/arm64 --build-arg ver=${VERSION} -t ${REGISTRY}/${IMAGE_NAME}:${DOCKER_TAG} --push .
     """
   }
   stage("Email Notification"){
